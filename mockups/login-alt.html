@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gulf-blue: #00338e;
+        --gulf-blue-light: #0d47a1;
+        --gulf-blue-dark: #001d52;
+        --white: #ffffff;
+        --gray: #6f7f95;
+        --gray-light: #e8eef5;
+        --gray-lighter: #f5f7fa;
+        --shadow-lg: 0 20px 60px rgba(0, 51, 142, 0.15);
+        --shadow-md: 0 8px 20px rgba(0, 51, 142, 0.1);
+        --radius-xl: 24px;
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --space-1: 6px;
+        --space-2: 10px;
+        --space-3: 14px;
+        --space-4: 18px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --space-7: 40px;
+        --space-8: 56px;
+        --space-9: 72px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--gulf-blue-dark);
+        background: linear-gradient(135deg, var(--gray-lighter) 0%, var(--gray-light) 45%, var(--white) 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-8) var(--space-5);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Decorative background elements */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -100px;
+        right: -150px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(0, 51, 142, 0.15), transparent 70%);
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -100px;
+        left: -150px;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(0, 29, 82, 0.15), transparent 70%);
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: var(--space-9);
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-7);
+      }
+
+      .logo img {
+        height: 40px;
+        width: auto;
+      }
+
+      h1 {
+        font-family: "DM Serif Display", "Times New Roman", serif;
+        font-size: clamp(32px, 4vw, 48px);
+        margin: 0 0 var(--space-3);
+        color: var(--gulf-blue-dark);
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: var(--gray);
+        max-width: 40ch;
+        margin: 0;
+      }
+
+      main {
+        width: min(420px, 100%);
+        animation: slideUp 0.6s ease-out;
+      }
+
+      .login-card {
+        background: var(--white);
+        border-radius: var(--radius-xl);
+        padding: var(--space-8);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+      }
+
+      form {
+        display: grid;
+        gap: var(--space-5);
+      }
+
+      .field {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      label {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--gulf-blue-dark);
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 44px 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--gray-light);
+        background: var(--gray-lighter);
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+      }
+
+      input::placeholder {
+        color: var(--gray);
+        opacity: 0.6;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--gulf-blue);
+        background: var(--white);
+        box-shadow: 0 0 0 3px rgba(0, 51, 142, 0.1);
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: var(--gray);
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .password-toggle {
+        margin-top: var(--space-2);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+
+      .toggle-password {
+        border: none;
+        background: none;
+        font-size: 12px;
+        color: var(--gulf-blue);
+        cursor: pointer;
+        padding: 0;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      .toggle-password:hover {
+        color: var(--gulf-blue-light);
+      }
+
+      .form-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--gray);
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        cursor: pointer;
+      }
+
+      .remember-me input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: var(--blue-700);
+      }
+
+      .remember-me label {
+        margin: 0;
+        cursor: pointer;
+        color: var(--gray);
+      }
+
+      .forgot-password {
+        color: var(--gulf-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .forgot-password:hover {
+        color: var(--gulf-blue-light);
+      }
+
+      .primary-btn {
+        border: none;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--gulf-blue), var(--gulf-blue-light));
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0, 51, 142, 0.2);
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(0, 51, 142, 0.3);
+      }
+
+      .primary-btn:active {
+        transform: translateY(0);
+      }
+
+      .divider {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: var(--space-3);
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        height: 1px;
+        background: var(--gray-light);
+      }
+
+      .secondary-btn {
+        border: 1px solid var(--gray-light);
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-weight: 600;
+        font-size: 14px;
+        background: var(--white);
+        color: var(--gulf-blue-dark);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .secondary-btn:hover {
+        border-color: var(--gulf-blue);
+        background: var(--gray-lighter);
+      }
+
+      .signup {
+        text-align: center;
+        font-size: 13px;
+        color: var(--gray);
+      }
+
+      .signup a {
+        color: var(--gulf-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s ease;
+      }
+
+      .signup a:hover {
+        color: var(--gulf-blue-light);
+      }
+
+      footer {
+        margin-top: var(--space-8);
+        text-align: center;
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      footer a {
+        color: var(--gulf-blue);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      footer a:hover {
+        color: var(--gulf-blue-light);
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: var(--space-6) var(--space-4);
+        }
+
+        header {
+          margin-bottom: var(--space-7);
+        }
+
+        h1 {
+          font-size: clamp(28px, 3.5vw, 36px);
+        }
+
+        .login-card {
+          padding: var(--space-6);
+        }
+
+        main {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+      <header>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to access your workspace and keep projects moving.</p>
+      </header>
+
+    <main>
+      <section class="login-card">
+        <form>
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="name@company.com"
+                required
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.2l8 4.8 8-4.8V8H4zm16 2.3-7.4 4.4a1.2 1.2 0 0 1-1.2 0L4 10.3V16h16V10.3z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="••••••••••"
+                required
+              />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 3a5 5 0 0 1 5 5v3h1.5A2.5 2.5 0 0 1 21 13.5v5A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-5A2.5 2.5 0 0 1 5.5 11H7V8a5 5 0 0 1 5-5zm3 8V8a3 3 0 0 0-6 0v3h6z"
+                />
+              </svg>
+            </div>
+            <button class="toggle-password" type="button" id="togglePassword">
+              Show password
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="remember-me">
+              <input id="remember" type="checkbox" name="remember" />
+              <label for="remember">Remember me</label>
+            </div>
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+
+          <button class="primary-btn" type="submit">Sign in</button>
+
+          <div class="divider">or</div>
+
+          <button class="secondary-btn" type="button">Continue with SSO</button>
+        </form>
+
+        <p class="signup">
+          New to our platform? <a href="#">Create an account</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a href="#">Help & support</a> · <a href="#">Privacy policy</a> · <a href="#">Terms of service</a>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById("togglePassword");
+      const password = document.getElementById("password");
+
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isHidden = password.type === "password";
+        password.type = isHidden ? "text" : "password";
+        toggle.textContent = isHidden ? "Hide password" : "Show password";
+      });
+    </script>
+  </body>
+</html>
